@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eBay Advanced Search Tool (Safe Mode)</title>
+    <title>eBay Advanced Search Tool (Updated)</title>
     
     <!-- 스타일 (Tailwind CSS) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -76,7 +76,7 @@
             const TagIcon = (props) => <Icon {...props} path={<><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" /><path d="M7 7h.01" /></>} />;
             const DollarSignIcon = (props) => <Icon {...props} path={<><line x1="12" x2="12" y1="2" y2="22" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></>} />;
             const ClockIcon = (props) => <Icon {...props} path={<><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></>} />;
-            const GlobeIcon = (props) => <Icon {...props} path={<><circle cx="12" cy="12" r="10" /><line x1="2" x2="22" y1="12" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></>} />;
+            const GlobeIcon = (props) => <Icon {...props} path={<><circle cx="12" cy="12" r="10" /><line x1="2" x2="22" y1="12" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z" /></>} />;
             const LayersIcon = (props) => <Icon {...props} path={<><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></>} />;
             const CheckIcon = (props) => <Icon {...props} path={<polyline points="20 6 9 17 4 12" />} />;
             const HourglassIcon = (props) => <Icon {...props} path={<><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></>} />;
@@ -112,6 +112,7 @@
                     { id: '256', label: '세계주화' },
                     { id: '3412', label: '미국지폐' },
                     { id: '253', label: '미국주화' },
+                    { id: '170076', label: '디지니달러' },
                     { id: '260', label: '우표' },
                 ];
 
@@ -202,13 +203,14 @@
                         if (selectedCategories.length === 1) {
                             baseUrl += `&_sacat=${selectedCategories[0]}`;
                         } else {
-                            const moneyIds = ['3411', '256', '3412', '253'];
+                            // 디지니달러(170076)도 화폐 관련 카테고리로 포함
+                            const moneyIds = ['3411', '256', '3412', '253', '170076'];
                             const hasMoney = selectedCategories.some(id => moneyIds.includes(id));
                             const hasStamp = selectedCategories.includes('260');
 
-                            if (hasMoney && !hasStamp) baseUrl += `&_sacat=11116`;
-                            else if (hasStamp && !hasMoney) baseUrl += `&_sacat=260`;
-                            else baseUrl += `&_sacat=0`;
+                            if (hasMoney && !hasStamp) baseUrl += `&_sacat=11116`; // Coins & Paper Money 상위 카테고리
+                            else if (hasStamp && !hasMoney) baseUrl += `&_sacat=260`; // Stamps
+                            else baseUrl += `&_sacat=0`; // 전체/혼합
                         }
                     }
 
@@ -269,7 +271,7 @@
                             </div>
                             <div>
                             <h1 className="text-xl font-bold text-slate-900">eBay 고급 검색기</h1>
-                            <p className="text-slate-500 text-xs">수집품(화폐, 우표) 및 경매 마감 임박 검색</p>
+                            <p className="text-slate-500 text-xs">수집품(화폐, 우표, 디지니달러) 및 경매 마감 임박 검색</p>
                             </div>
                         </div>
                         </header>
